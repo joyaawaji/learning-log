@@ -42,7 +42,7 @@ const closeHour = 14;
 for (let h = openHour; h < closeHour; h++) {
     if (h === 12) {
         console.log(`${h}:00 は休憩`);
-    } else if (h) {
+    } else (h) {
         console.log(`${h}:00 の枠`);
     }
 }
