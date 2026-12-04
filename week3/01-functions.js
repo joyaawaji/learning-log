@@ -37,14 +37,15 @@ const calcEndHour = (startHour, durationHours) => startHour + durationHours;
 console.log(`10時開始・2時間なら、終了は${calcEndHour(10, 2)}時`);
 
 //6. 改造コード
+const isBreakHour = (hour) => hour === 12
 
-// 12時を休憩と判定する1行関数
-const isBreakHour = (hour) => hour === 12;
+const openHour = 10;
+const closeHour = 14;
 
-// 10時から13時までを出力する例
-[10, 11, 12, 13].forEach((h) => {
-  console.log(`${h}:00 ${isBreakHour(h) ? "は休憩" : "の枠"}`);
-});
-
-
-
+for (let h = openHour; h < closeHour; h++){
+    if (isBreakHour(h)) {
+        console.log(`${formatSlot(h)} は休憩`);
+    } else {
+        console.log(`${formatSlot(h)} の枠`);
+    }
+}
